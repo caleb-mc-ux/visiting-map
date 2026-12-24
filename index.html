@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <title>North America visiting map</title>
-<meta name="claude:search" content="A fillable travel map of Canada and the United States: every province, territory and state, with Hawaii and Puerto Rico as insets. Click a place to raise it one level at a time, from passed through to at least a decade, each with its own colour. Copy a link to a finished map or save it as a picture. A visited states map, scratch map or been-there map.">
+<meta name="claude:search" content="A fillable travel map of Canada and the United States: every province, territory and state, with Hawaii and Puerto Rico as insets. Click a place to raise it one level at a time, from passed through to at least a decade, each with its own colour. A top ten list fills itself from the longest stays and can be dragged into order. Copy a link to a finished map or save it as a picture. A visited states map, scratch map or been-there map.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#bfe3ee,#0f2a36);--sea:light-dark(#bfe3ee,#3d7288);--ink:light-dark(#0c2a38,#eef6f8);--soft:light-dark(#2d5363,#b4cdd6);--card:light-dark(#fff,#1a3b49);--line:light-dark(#7fa9b8,#4b7384);--go:light-dark(#0c4a63,#ffd84a);--goink:light-dark(#fff,#10222b)}
+:root{color-scheme:light dark;--bg:light-dark(#b9d3c4,#162b28);--sea:light-dark(#b9d3c4,#5f8a7b);--ink:light-dark(#0c2a38,#f4f3e8);--soft:light-dark(#2f4f50,#b9cfc4);--card:light-dark(#fffcf3,#22403b);--line:light-dark(#7d9f8f,#547a6e);--go:light-dark(#28587c,#f4cb4f);--goink:light-dark(#fff,#14262a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,p{margin:0}h2{font-size:20px;line-height:1.2;font-weight:800}
-.wrap{max-width:1320px;margin:auto;padding:20px max(16px,2.2vw) 48px}
+.wrap{max-width:1500px;margin:auto;padding:20px max(16px,2.2vw) 48px}
 button,select,input{font:inherit;color:inherit}
 button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px 14px;font-weight:600;cursor:pointer}
 button:disabled{opacity:.5;cursor:default}
@@ -43,14 +43,14 @@ h1{font-size:clamp(30px,4vw,46px);line-height:1.05;font-weight:800;overflow-wrap
 </div>
 
 <style>
-main{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+main{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:'pick' 'map' 'top' 'share'}#pick{grid-area:pick}#frame{grid-area:map}#top{grid-area:top}#share{grid-area:share}
 #palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(164px,1fr));gap:6px}
 #palette{list-style:none;margin:0;padding:0}#palette li{display:flex;align-items:center;gap:10px;min-height:40px;padding:5px 12px;border-radius:8px;background:var(--card);line-height:1.15;font-size:15px;font-weight:600}
 #palette i{flex:none;width:24px;height:24px;border-radius:5px;border:1.5px solid #4d6b78}
 #palette span{flex:1}#palette b{font-weight:800;font-variant-numeric:tabular-nums}
 .hint{font-size:15px;color:var(--soft);margin:8px 0 0}
-#side{display:contents}#pick{order:-1}
-#frame{position:relative;background:var(--sea);border-radius:12px}
+#side{display:contents}
+#frame{align-self:start;position:relative;background:var(--sea);border-radius:12px}
 #pan{overflow:auto;border-radius:12px}
 #map{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 #zoom{position:absolute;left:8px;top:42%;display:grid;gap:6px}#zoom button{width:44px;padding:0;font-size:22px;line-height:1}
@@ -60,9 +60,9 @@ main{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 #edge{fill:none;stroke:#0c2a38;stroke-width:calc(3px*var(--k));pointer-events:none}
 #lakes{fill:var(--sea);stroke:#0c2a38;stroke-width:calc(.75px*var(--k));pointer-events:none}
 .ln{fill:none;stroke:#0c2a38;stroke-width:calc(1.25px*var(--k));pointer-events:none}.ln.nat{stroke-width:calc(2.2px*var(--k))}
-.ln.halo{stroke:#fff;stroke-width:calc(2.9px*var(--k))}.ln.halo.nat{stroke-width:calc(3.8px*var(--k))}
+.ln.halo{stroke:#fdf8ec;stroke-width:calc(2.9px*var(--k))}.ln.halo.nat{stroke-width:calc(3.8px*var(--k))}
 .box{fill:none;stroke:var(--soft);stroke-width:1}
-#labels{pointer-events:none;font:600 10px Overpass,Arial,sans-serif;text-anchor:middle}
+#labels{pointer-events:none;font:600 10px Overpass,Arial,sans-serif;font-size:calc(10px*clamp(1,var(--k),1.25));text-anchor:middle}
 .cap{font:600 12px Overpass,Arial,sans-serif;fill:var(--ink)}
 .chip{cursor:pointer}.chip rect{stroke:#4d6b78}.chip text{font:600 11px Overpass,Arial,sans-serif;text-anchor:middle}.chip path{pointer-events:none;stroke:var(--soft);stroke-width:.8;fill:none}
 .small #labels,.small #chips{display:none}
@@ -71,13 +71,37 @@ main{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 #share label{font-weight:600}#share input{display:block;width:100%;min-height:44px;margin-top:4px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;font-weight:400}
 #share p{font-size:14px;color:var(--soft);line-height:1.4}
 .row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:1 1 auto}
-@media(min-width:960px){
- main{grid-template-columns:minmax(0,1fr) 290px;align-items:start}
- #side{display:grid;gap:16px}#pick{order:0}#palette{grid-template-columns:minmax(0,1fr)}
+#top{background:var(--card);border-radius:12px;padding:14px 9px;align-self:start}
+#top h2{margin-bottom:4px;padding-left:2px}#top>p{font-size:14px;line-height:1.35;color:var(--soft);padding-left:2px}
+#ten{list-style:none;margin:8px 0 0;padding:0;user-select:none;-webkit-user-select:none}
+#ten li{display:grid;grid-template-columns:19px 16px minmax(0,1fr) auto;gap:6px;align-items:center;min-height:44px;padding:3px 0 3px 2px;border-radius:8px;line-height:1.15;font-weight:600;font-size:15px;background:var(--card)}
+#ten small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+#ten b{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+#ten i{width:16px;height:16px;border-radius:4px;border:1.5px solid #4d6b78}
+#ten.edit li{cursor:grab}#ten.edit li.drag{cursor:grabbing;position:relative;z-index:2;box-shadow:0 4px 14px #0005}#ten.go li:not(.drag){transition:transform .15s}
+#ten span:last-child{display:flex}
+#ten button{min-height:40px;width:22px;padding:0;border:0;background:none;color:var(--soft);font-size:18px;line-height:1}#ten .grip{touch-action:none;cursor:grab}
+#more{width:100%;min-height:44px;margin-top:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:4px 8px;font-size:16px}
+#auto{width:100%;margin-top:8px}
+@media(max-width:679px){#ten button{width:40px}}
+@media(min-width:680px){
+ main{grid-template-columns:minmax(0,226px) minmax(0,1fr);grid-template-areas:'pick pick' 'top map' 'share share'}
+}
+@media(min-width:1180px){
+ main{grid-template-columns:minmax(0,238px) minmax(0,1fr) minmax(0,246px);grid-template-areas:'top map side';align-items:start}
+ #side{display:grid;gap:16px;grid-area:side}#pick,#share{grid-area:auto}#palette{grid-template-columns:minmax(0,1fr)}
  #frame{max-width:max(560px,calc((100vh - 120px)*1.155));width:100%;margin:auto}
 }
 </style>
 <main id="main">
+  <section id="top">
+    <h2 id="topTitle">My Top Ten Places</h2>
+    <p id="topHint"></p>
+    <ol id="ten"></ol>
+    <select id="more" aria-label="Add a place to the top ten" hidden></select>
+    <button id="auto" hidden>Back to automatic</button>
+    <p id="topSay" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></p>
+  </section>
   <div id="frame">
     <div id="pan"><svg id="map" role="group" aria-label="Map of Canada and the United States"></svg></div>
     <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out" disabled>−</button></div>
@@ -118,33 +142,44 @@ footer{margin-top:28px;font-size:14px;color:var(--soft)}
 <dialog id="ask"><p>Clear every place on your map? You can still undo it.</p><div class="row"><button id="yes" class="go">Clear all</button><button id="no">Keep my map</button></div></dialog>
 <dialog id="shot"><img id="img" alt="Picture of the finished map"><p id="shotNote">Right-click the picture, or press and hold it on a phone, to save or copy it.</p><div class="row"><button id="save" class="go" hidden>Download picture</button><button id="shut">Close</button></div></dialog>
 
-<script src="geo-1.js"></script>
-<script src="geo-2.js"></script>
-<script src="geo-3.js"></script>
-<script src="geo-4.js"></script>
-<script src="geo-5.js"></script>
+<script src="globe-1.js"></script>
+<script src="globe-2.js"></script>
+<script src="globe-3.js"></script>
+<script src="globe-4.js"></script>
+<script src="globe-5.js"></script>
 <script>
 {
 // Shared links point at wherever this file is hosted.
 const HOSTED=true,PAGE=location.href.split('#')[0];
 const $=i=>document.getElementById(i),R=GEO.r;
-const LV=[['Not visited','#ffffff'],['Passed through','#ffd84a'],['At least a night','#f58f3a'],['At least a week','#d8403a'],['At least a month','#b02a86'],['At least a year','#6a3aa5'],['At least a decade','#1b1a55']];
-const ink=l=>l<3?'#0c2a38':'#ffffff';
+const LV=[['Not visited','#fdf8ec'],['Passed through','#f4cb4f'],['At least a night','#e0863a'],['At least a week','#b3402d'],['At least a month','#3f97a3'],['At least a year','#28587c'],['At least a decade','#241a38']];
+const ink=l=>l<3||l===4?'#0c2a38':'#ffffff';
 const PROV='BC AB SK MB ON QC NB NS PE NL'.split(' '),TERR='YT NT NU'.split(' '),EXTRA=['DC','PR'];
 // ORDER fixes each place's position in a shared link. Never reorder it, or old links will show the wrong places.
 const ORDER='AB BC MB NB NL NS NT NU ON PE QC SK YT AK AL AR AZ CA CO CT DC DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OH OK OR PA PR RI SC SD TN TX UT VA VT WA WI WV WY'.split(' ');
 const CAN=[...PROV,...TERR],STATES=ORDER.filter(i=>!CAN.includes(i)&&!EXTRA.includes(i));
-const CHIPS={PE:[950,455],MA:[925,563],RI:[925,585],CT:[925,607],NJ:[925,629],DE:[925,651],MD:[925,673],DC:[925,695]};
+const CHIPS={PE:[945,440],MA:[925,543],RI:[925,565],CT:[925,587],NJ:[925,609],DE:[925,631],MD:[925,653],DC:[925,675]};
 const TIGHT={VT:8,NH:8,NS:8.5};// smaller letters where the place is narrow
-const NUDGE={VT:[-.6,-1],NH:[.3,1.5],VT:[-1,5],NH:[0,-1],MI:[-2,7],NL:[0,2]};
+const NUDGE={VT:[-1,4],MI:[-2,7],NL:[0,2]};
 let map={},name='',view=null,past=[],z=0;
+// Top ten: longest stays first. pins holds the rank of each place the person dragged; out lists places they removed.
+let pins={},out=[];
 
 /* ---- links ---- */
 const big=(s)=>{let n=0n;for(const c of s){const v=parseInt(c,36);if(!(v>=0))throw 0;n=n*36n+BigInt(v)}return n};
-const enc=(m,w)=>{let n=0n;for(const i of ORDER)n=n*7n+BigInt(m[i]||0);let h='map-'+n.toString(36);if(w){let b=1n;for(const x of new TextEncoder().encode(w))b=b*256n+BigInt(x);h+='-'+b.toString(36)}return h};
-const dec=h=>{const p=/^#map-([0-9a-z]{1,40})(?:-([0-9a-z]{1,170}))?$/.exec(h);if(!p)return null;try{let n=big(p[1]);const m={};for(const i of [...ORDER].reverse()){const v=Number(n%7n);if(v)m[i]=v;n/=7n}if(n)return null;let w='';if(p[2]){let b=big(p[2]);const a=[];while(b>1n){a.unshift(Number(b%256n));b/=256n}w=new TextDecoder().decode(new Uint8Array(a)).slice(0,24)}return{m,w}}catch(e){return null}};
+const enc=(m,w,t)=>{let n=0n;for(const i of ORDER)n=n*7n+BigInt(m[i]||0);let h='map-'+n.toString(36);if(w){let b=1n;for(const x of new TextEncoder().encode(w))b=b*256n+BigInt(x);h+='-'+b.toString(36)}if(t&&t.length){let b=0n;for(const i of t)b=b*66n+BigInt(ORDER.indexOf(i)+1);h+=(w?'':'-0')+'-'+b.toString(36)}return h};
+const dec=h=>{const p=/^#map-([0-9a-z]{1,40})(?:-([0-9a-z]{1,170}))?(?:-([0-9a-z]{1,14}))?$/.exec(h);if(!p)return null;try{let n=big(p[1]);const m={};for(const i of [...ORDER].reverse()){const v=Number(n%7n);if(v)m[i]=v;n/=7n}if(n)return null;let w='';if(p[2]){let b=big(p[2]);const a=[];while(b>1n){a.unshift(Number(b%256n));b/=256n}w=new TextDecoder().decode(new Uint8Array(a)).slice(0,24)}let t=null;if(p[3]){let b=big(p[3]);t=[];while(b){const i=ORDER[Number(b%66n)-1];if(i&&m[i]&&!t.includes(i))t.unshift(i);b/=66n}t=t.slice(0,10)}return{m,w,t}}catch(e){return null}};
 const cur=()=>view?view.m:map,who=()=>view?view.w:name;
 const title=()=>who()?`Where ${who()} has been`:view?'A shared map':'Where I’ve been';
+
+/* ---- top ten ---- */
+const tuned=()=>Object.keys(pins).length>0||out.length>0;
+function top10(){
+ if(view&&view.t)return view.t;const m=cur(),P=view?{}:pins,O=view?[]:out;
+ const l=ORDER.filter(i=>m[i]&&!(i in P)&&!O.includes(i)).sort((a,b)=>m[b]-m[a]||R[a].n.localeCompare(R[b].n));
+ for(const i of Object.keys(P).filter(i=>m[i]).sort((a,b)=>P[a]-P[b]))l.splice(Math.min(P[i],l.length),0,i);
+ return l.slice(0,10)}
+const topName=()=>view?'Top Ten Places':'My Top Ten Places';
 
 /* ---- drawing ---- */
 const abbr=ORDER.filter(i=>!CHIPS[i]&&i!=='HI'&&i!=='PR');
@@ -173,39 +208,52 @@ function draw(){
  $('banner').hidden=!view;each('#pick .hint,#pick .row,#nameWrap',e=>e.hidden=!!view);
  if(view)$('bannerText').textContent=`You’re looking at ${view.w?view.w+'’s':'a shared'} map. It can’t be edited here.`;
  if(!$('url').hidden)$('url').hidden=true;
+ drawTop();
+}
+let held=null;
+function drawTop(){
+ if(held)return;const m=cur(),l=top10(),e=!view;$('topTitle').textContent=topName();
+ $('topHint').textContent=!l.length?(e?'Fill in the map and your longest stays appear here.':'No places filled in.'):e?(tuned()?'Your order. Places you haven’t moved still follow the map.':'Longest stays first. Drag to reorder.'):'';$('topHint').hidden=!$('topHint').textContent;
+ $('ten').classList.toggle('edit',e);
+ $('ten').innerHTML=l.map((i,k)=>`<li data-t="${i}"><b>${k+1}</b><i style="background:${LV[m[i]][1]}"></i><span>${R[i].n}<small>${LV[m[i]][0]}</small></span>${e?`<span><button class="x" aria-label="Remove ${R[i].n} from the top ten">×</button><button class="grip" aria-label="${R[i].n}, number ${k+1}. Drag, or press the up and down arrow keys, to move.">⠿</button></span>`:''}</li>`).join('');
+ const rest=ORDER.filter(i=>m[i]&&!l.includes(i)).sort((a,b)=>R[a].n.localeCompare(R[b].n));
+ $('more').hidden=!e||!rest.length;$('more').innerHTML='<option value="">Add another place</option>'+rest.map(i=>`<option value="${i}">${R[i].n}</option>`).join('');
+ $('auto').hidden=!e||!tuned();
 }
 
 /* ---- saving: this browser always, the viewer's own account when available ---- */
-const KEY='na-visit-map';let stamp=0,pending={},pendName=false,ref=null,ready=false,busy=false,dirty=false;
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){map=clean(s.m);name=String(s.name||'').slice(0,24);stamp=+s.t||0}}catch(e){}
+const KEY='na-visit-map';let stamp=0,pending={},pendName=false,pendTop=false,ref=null,ready=false,busy=false,dirty=false;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s){map=clean(s.m);name=String(s.name||'').slice(0,24);stamp=+s.t||0;[pins,out]=cleanTop(s)}}catch(e){}
 function clean(m){const o={};for(const i of ORDER){const v=m&&m[i];if(Number.isInteger(v)&&v>0&&v<7)o[i]=v}return o}
-function local(){try{localStorage.setItem(KEY,JSON.stringify({m:map,name,t:stamp}));return true}catch(e){return false}}
+function cleanTop(d){const p={},o=[];for(const i of ORDER){const v=d.pins&&d.pins[i];if(Number.isInteger(v)&&v>=0&&v<10)p[i]=v;else if(Array.isArray(d.out)&&d.out.includes(i))o.push(i)}return[p,o]}
+function local(){try{localStorage.setItem(KEY,JSON.stringify({m:map,name,t:stamp,pins,out}));return true}catch(e){return false}}
 function say(){$('saved').textContent=ready?'Your map is saved to your Claude account, and only you see your working copy.':'Your map is saved in this browser.'}
 async function push(){
  if(!ready){return}dirty=true;if(busy)return;busy=true;
- while(dirty){dirty=false;try{await ref.set({m:{...map},name,t:stamp})}catch(e){ready=false;say()}if(!ready)break}
+ while(dirty){dirty=false;try{await ref.set({m:{...map},name,t:stamp,pins:{...pins},out:[...out]})}catch(e){ready=false;say()}if(!ready)break}
  busy=false}
 let timer;function keep(){stamp=Date.now();if(!local()&&!ready)$('saved').textContent='This browser isn’t keeping your map. Copy its link before you leave.';clearTimeout(timer);timer=setTimeout(push,500)}
 function take(d){// what the account holds, plus anything changed here before it arrived
  const m=clean(d.m);for(const i in pending)pending[i]?m[i]=pending[i]:delete m[i];
- map=m;if(!pendName)name=String(d.name||'').slice(0,24);if($('who')!==document.activeElement)$('who').value=name}
+ map=m;if(!pendTop)[pins,out]=cleanTop(d);if(!pendName)name=String(d.name||'').slice(0,24);if($('who')!==document.activeElement)$('who').value=name}
 async function connect(){
  try{
   const base=stamp,[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
   const me=await user.id();if(!me)return;const r=db.doc('data/users/'+me+'/main');let first=true;
   r.onSnapshot(s=>{
    if(s.metadata&&s.metadata.fromCache)return;const d=s.exists?s.data():null;
-   if(first){first=false;ref=r;ready=true;const touched=Object.keys(pending).length||pendName;
+   if(first){first=false;ref=r;ready=true;const touched=Object.keys(pending).length||pendName||pendTop;
     if(d&&(+d.t||0)>base){take(d);if(touched)keep();else{stamp=+d.t;local()}}
     else if(stamp>(d?+d.t||0:0))push();
     say();draw()}
-   else if(d&&(+d.t||0)>stamp&&!busy){pending={};pendName=false;take(d);stamp=+d.t;past=[];local();draw()}
+   else if(d&&(+d.t||0)>stamp&&!busy){pending={};pendName=pendTop=false;take(d);stamp=+d.t;past=[];local();draw()}
   },()=>{ready=false;say()});
  }catch(e){}
 }
 
 /* ---- editing ---- */
-function change(next){past.push({...map});if(past.length>200)past.shift();for(const i of ORDER)if((next[i]||0)!==(map[i]||0))pending[i]=next[i]||0;map=next;keep();draw()}
+const mark=()=>{past.push({map:{...map},pins:{...pins},out:[...out]});if(past.length>200)past.shift()};
+function change(next){mark();for(const i of ORDER)if((next[i]||0)!==(map[i]||0))pending[i]=next[i]||0;map=next;keep();draw()}
 function put(i,l){const n={...map};l?n[i]=l:delete n[i];change(n)}
 const raise=i=>{if(!view)put(i,((map[i]||0)+1)%LV.length)};
 const tip=$('tip'),edge=i=>$('edge').setAttribute('d',i?R[i].d:'');
@@ -219,14 +267,32 @@ $('map').addEventListener('focusin',e=>edge(e.target.matches(':focus-visible')&&
 $('map').addEventListener('keydown',e=>{const i=at(e);if(i&&(e.key==='Enter'||e.key===' ')){e.preventDefault();raise(i)}});
 addEventListener('keydown',e=>{if(view||/INPUT|SELECT/.test(e.target.tagName)||document.querySelector('dialog[open]'))return;if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();$('undo').click()}else if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&/^[0-6]$/.test(e.key)){const i=document.querySelector('.r.hot,.r:focus')?.dataset.i;if(i)put(i,+e.key)}});
 $('list').addEventListener('change',e=>{if(e.target.dataset.p&&!view)put(e.target.dataset.p,+e.target.value)});
-$('undo').onclick=()=>{if(!past.length)return;const p=past.pop();for(const i of ORDER)if((p[i]||0)!==(map[i]||0))pending[i]=p[i]||0;map=p;keep();draw()};
+$('undo').onclick=()=>{if(!past.length)return;const p=past.pop();for(const i of ORDER)if((p.map[i]||0)!==(map[i]||0))pending[i]=p.map[i]||0;({map,pins,out}=p);pendTop=true;keep();draw()};
+// A dragged place keeps its rank; every other slot keeps filling itself from the map.
+function retop(fn){mark();fn();const l=top10();for(const i of Object.keys(pins))if(map[i]){const k=l.indexOf(i);k<0?delete pins[i]:pins[i]=k}pendTop=true;keep();draw()}
+function move(i,to){const l=top10(),from=l.indexOf(i);to=Math.max(0,Math.min(l.length-1,to));if(from<0||from===to)return;
+ retop(()=>{l.splice(from,1);l.splice(to,0,i);pins[i]=to;for(const j of Object.keys(pins))if(l.includes(j))pins[j]=l.indexOf(j)});$('topSay').textContent=`${R[i].n} is now number ${to+1}`}
+const ten=$('ten');
+ten.addEventListener('pointerdown',e=>{const li=e.target.closest('li');if(view||!li||e.button||e.target.closest('.x')||(e.pointerType!=='mouse'&&!e.target.closest('.grip')))return;
+ const rows=[...ten.children];held={li,rows,y:e.clientY,from:rows.indexOf(li),to:rows.indexOf(li),h:rows.map(x=>x.offsetHeight),top:rows.map(x=>x.offsetTop),mid:rows.map(x=>{const b=x.getBoundingClientRect();return b.top+b.height/2}),on:false,id:e.pointerId}});
+addEventListener('pointermove',e=>{const d=held;if(!d||e.pointerId!==d.id)return;const dy=e.clientY-d.y;if(!d.on){if(Math.abs(dy)<4)return;d.on=true;d.li.classList.add('drag');ten.classList.add('go')}
+ e.preventDefault();d.li.style.transform=`translateY(${dy}px)`;const c=d.mid[d.from]+dy;d.to=d.rows.filter((x,k)=>k!==d.from&&(k<d.from?d.mid[k]<c:d.mid[k]<c)).length;
+ const o=d.rows.map((x,k)=>k).filter(k=>k!==d.from);o.splice(d.to,0,d.from);let y=d.top[0];
+ for(const k of o){if(k!==d.from)d.rows[k].style.transform=`translateY(${y-d.top[k]}px)`;y+=d.h[k]}},{passive:false});
+const drop=ok=>{const d=held;if(!d)return;held=null;ten.classList.remove('go');if(ok&&d.on&&d.to!==d.from)move(d.li.dataset.t,d.to);else drawTop()};
+addEventListener('pointerup',e=>{if(held&&e.pointerId===held.id)held.on?drop(true):held=null});addEventListener('pointercancel',()=>drop(false));
+ten.addEventListener('keydown',e=>{const g=e.target.closest('.grip'),d={ArrowUp:-1,ArrowDown:1}[e.key];if(!g||!d)return;e.preventDefault();const i=g.closest('li').dataset.t;move(i,top10().indexOf(i)+d);ten.querySelector(`[data-t=${i}] .grip`).focus()});
+ten.addEventListener('click',e=>{if(!e.target.closest('.x')||view)return;const i=e.target.closest('li').dataset.t;retop(()=>{delete pins[i];out=[...out,i]});$('topSay').textContent=`${R[i].n} removed from the top ten`});
+ten.addEventListener('pointerover',e=>{const li=e.target.closest('li');if(li&&!held)edge(li.dataset.t)});ten.addEventListener('pointerleave',()=>edge());
+$('more').onchange=e=>{const i=e.target.value;if(i)retop(()=>{out=out.filter(x=>x!==i);const n=Math.min(9,top10().filter(x=>x!==i).length);delete pins[i];pins[i]=n})};
+$('auto').onclick=()=>retop(()=>{pins={};out=[]});
 $('clear').onclick=()=>$('ask').showModal();$('no').onclick=()=>$('ask').close();
 $('yes').onclick=()=>{$('ask').close();change({})};
 $('who').value=name;$('who').oninput=e=>{name=e.target.value.trim();pendName=true;keep();draw()};
 
 /* ---- zoom ---- */
 const Z=[1,1.7,2.8,4.5],pan=$('pan');
-function size(){$('map').style.setProperty('--k',Math.max(.3,($('map').clientWidth||GEO.W)/GEO.W)**-.5);$('main').classList.toggle('small',$('map').clientWidth<600)}
+function size(){$('map').style.setProperty('--k',Math.max(.3,($('map').clientWidth||GEO.W)/GEO.W)**-.5);$('main').classList.toggle('small',$('map').clientWidth<400)}
 function zoom(d){const o=Z[z];z=Math.max(0,Math.min(3,z+d));const k=Z[z]/o,cx=pan.scrollLeft+pan.clientWidth/2,cy=pan.scrollTop+pan.clientHeight/2;
  pan.style.aspectRatio=z?`${GEO.W}/${GEO.H}`:'';$('map').style.width=Z[z]*100+'%';pan.scrollLeft=cx*k-pan.clientWidth/2;pan.scrollTop=cy*k-pan.clientHeight/2;
  $('zout').disabled=!z;$('zin').disabled=z===3;size()}
@@ -240,19 +306,20 @@ addEventListener('pointerup',()=>drag=null);
 const OPENS=HOSTED?'It opens for anyone you send it to.':'It opens for anyone this page is shared with.';
 const NOTE=$('shareNote').textContent;let noteT;
 const note=t=>{$('shareNote').textContent=t;clearTimeout(noteT);noteT=setTimeout(()=>$('shareNote').textContent=NOTE,12000)};
-$('link').onclick=async()=>{const u=PAGE+'#'+enc(cur(),who());$('url').value=u;$('url').hidden=false;
+$('link').onclick=async()=>{const u=PAGE+'#'+enc(cur(),who(),view?view.t:tuned()?top10():null);$('url').value=u;$('url').hidden=false;
  try{await navigator.clipboard.writeText(u);note('Link copied. '+OPENS)}catch(e){$('url').focus();$('url').select();note('Copy the link above. '+OPENS)}};
 async function picture(){
- try{await Promise.all(['800 60px Overpass','600 20px Overpass'].map(f=>document.fonts.load(f)))}catch(e){}
- const k=2,W=GEO.W*k,top=150,mh=GEO.H*k,c=document.createElement('canvas');c.width=W;c.height=top+mh+150;const g=c.getContext('2d'),F='Overpass,Arial,sans-serif',m=cur(),v=i=>m[i]||0,INK='#0c2a38';
- g.fillStyle='#bfe3ee';g.fillRect(0,0,W,c.height);g.fillStyle=INK;g.textBaseline='alphabetic';
+ try{await Promise.all(['800 60px Overpass','600 20px Overpass','400 20px Overpass'].map(f=>document.fonts.load(f)))}catch(e){}
+ const best=top10(),X=best.length?540:0,k=2,W=GEO.W*k+X,top=150,mh=GEO.H*k,c=document.createElement('canvas');c.width=W;c.height=top+mh+150;const g=c.getContext('2d'),F='Overpass,Arial,sans-serif',m=cur(),v=i=>m[i]||0,INK='#0c2a38';
+ g.fillStyle='#b9d3c4';g.fillRect(0,0,W,c.height);g.fillStyle=INK;g.textBaseline='alphabetic';
  let fs=76;do g.font=`800 ${fs}px ${F}`;while(g.measureText(title()).width>W-820&&--fs>36);g.fillText(title(),50,104);
  const n=a=>a.filter(v).length;g.font=`600 30px ${F}`;g.textAlign='right';g.fillText(`${n(STATES)} of 50 states`,W-50,68);g.fillText(`${n(PROV)} of 10 provinces, ${n([...TERR,...EXTRA])} of 5 territories`,W-50,110);
- g.save();g.translate(0,top);g.scale(k,k);g.lineJoin='round';
+ if(X){g.textAlign='left';g.font=`800 36px ${F}`;g.fillText(who()?'Top Ten Places':topName(),50,top+190);best.forEach((i,j)=>{const y=top+260+j*92;g.fillStyle=INK;g.textAlign='right';g.font=`800 32px ${F}`;g.fillText(j+1,88,y+4);g.textAlign='left';g.fillStyle=LV[v(i)][1];g.beginPath();g.roundRect(106,y-26,40,40,7);g.fill();g.lineWidth=2;g.strokeStyle='#4d6b78';g.stroke();g.fillStyle=INK;g.font=`600 30px ${F}`;g.fillText(R[i].n,162,y-3);g.font=`400 24px ${F}`;g.fillText(LV[v(i)][0],162,y+27)})}
+ g.save();g.translate(X,top);g.scale(k,k);g.lineJoin='round';
  g.lineCap='round';const ln=(d,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.stroke(d)};
  for(const i of ORDER){const p=new Path2D(R[i].d);g.fillStyle=LV[v(i)][1];g.fill(p,'evenodd');ln(p,INK,.75)}
- const inn=new Path2D(GEO.inner),lk=new Path2D(GEO.lakes),nat=new Path2D(GEO.border);g.lineCap='butt';ln(inn,'#fff',2.9);ln(nat,'#fff',3.8);g.lineCap='round';ln(inn,INK,1.25);
- g.fillStyle='#bfe3ee';g.fill(lk,'evenodd');ln(lk,INK,.75);ln(nat,INK,2.2);
+ const inn=new Path2D(GEO.inner),lk=new Path2D(GEO.lakes),nat=new Path2D(GEO.border);g.lineCap='butt';ln(inn,'#fdf8ec',2.9);ln(nat,'#fdf8ec',3.8);g.lineCap='round';ln(inn,INK,1.25);
+ g.fillStyle='#b9d3c4';g.fill(lk,'evenodd');ln(lk,INK,.75);ln(nat,INK,2.2);
  const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)};
  g.lineWidth=1;g.strokeStyle='#2d5363';g.textAlign='left';for(const i of ['HI','PR']){const b=GEO.cfg[i];rr(...b,6);g.stroke();g.fillStyle=INK;g.font=`600 12px ${F}`;g.fillText(R[i].n,b[0]+8,b[1]+b[3]-8)}
  g.textAlign='center';g.font=`600 10px ${F}`;for(const i of abbr){const d=NUDGE[i]||[0,0];g.font=`600 ${TIGHT[i]||10}px ${F}`;g.fillStyle=ink(v(i));g.fillText(i,R[i].c[0]+d[0],R[i].c[1]+d[1]+3.5)}
@@ -270,7 +337,7 @@ const route=()=>{view=dec(location.hash);draw()};
 addEventListener('hashchange',route);
 const leave=()=>{view=null;location.hash='';draw();scrollTo(0,0)};
 $('mine').onclick=leave;
-$('adopt').onclick=()=>{const m={...view.m};leave();change(m);note('Copied into your map. Undo brings back what you had.')};
+$('adopt').onclick=()=>{const m={...view.m},t=view.t;leave();change(m);pins={};out=[];(t||[]).forEach((i,k)=>pins[i]=k);pendTop=true;keep();draw();note('Copied into your map. Undo brings back what you had.')};
 route();
 say();size();
 if(window.claude?.use){connect();claude.use('downloads').then(d=>{dl=d;if(blob)$('save').hidden=!d}).catch(()=>{})}

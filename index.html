@@ -14,7 +14,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Helv
 h1,h2,p{margin:0}h2{font-size:20px;line-height:1.2;font-weight:800}
 .wrap{max-width:1500px;margin:auto;padding:20px max(16px,2.2vw) 48px}
 button,select,input{font:inherit;color:inherit}
-button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:6px 14px;font-weight:600;cursor:pointer}
+button{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:7.5px 14px 4.5px;font-weight:600;cursor:pointer}
 button:disabled{opacity:.5;cursor:default}
 button.go{background:var(--go);color:var(--goink);border-color:transparent}
 :focus-visible{outline:3px solid var(--go);outline-offset:2px}
@@ -80,8 +80,8 @@ main{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
 #ten i{width:18px;height:18px;border-radius:4px;border:1.5px solid #4d6b78}
 #ten .nm{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}#ten small{font-weight:400;font-size:14px;color:var(--soft)}
 #ten.edit li{cursor:grab}#ten.edit li.drag{cursor:grabbing;position:relative;z-index:2;box-shadow:0 4px 14px #0005}#ten.go li:not(.drag){transition:transform .15s}
-#ten .ed{display:flex}
-#ten button{min-height:36px;width:32px;padding:0;border:0;background:none;color:var(--soft);font-size:18px;line-height:1}#ten .grip{touch-action:none;cursor:grab}
+#ten .ed{display:flex}#ten b,#ten .nm,#palette span,#palette b{position:relative;top:.1em}
+#ten button{min-height:36px;width:32px;padding:3px 0 0;border:0;background:none;color:var(--soft);font-size:18px;line-height:1}#ten .grip{touch-action:none;cursor:grab}
 #more{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:4px 8px;font-size:16px}#auto{min-height:40px;padding:4px 12px;font-size:15px}
 @media(max-width:599px){#ten button{width:40px;min-height:44px}#more{flex:1 1 170px}}
 @media(min-width:600px){#ten{grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--n,5),auto)}}
@@ -153,7 +153,6 @@ const ORDER='AB BC MB NB NL NS NT NU ON PE QC SK YT AK AL AR AZ CA CO CT DC DE F
 const CAN=[...PROV,...TERR],STATES=ORDER.filter(i=>!CAN.includes(i)&&!EXTRA.includes(i));
 const CHIPS={PE:[945,440],MA:[925,543],RI:[925,565],CT:[925,587],NJ:[925,609],DE:[925,631],MD:[925,653],DC:[925,675]};
 const TIGHT={VT:8,NH:8,NS:8.5};// smaller letters where the place is narrow
-const NUDGE={VT:[-1,4],MI:[-2,7],NL:[0,2]};
 let map={},name='',view=null,past=[],z=0;
 // Top ten: longest stays first. pins holds the rank of each place the person dragged; out lists places they removed.
 let pins={},out=[];
@@ -179,7 +178,7 @@ const abbr=ORDER.filter(i=>!CHIPS[i]&&i!=='HI'&&i!=='PR');
 $('map').setAttribute('viewBox',`0 0 ${GEO.W} ${GEO.H}`);
 $('map').innerHTML=`<g id="regions">${ORDER.map(i=>`<path class="r" data-i="${i}" tabindex="0" role="button" d="${R[i].d}"/>`).join('')}</g><path class="ln halo" d="${GEO.inner}"/><path class="ln nat halo" d="${GEO.border}"/><path class="ln" d="${GEO.inner}"/><path id="lakes" d="${GEO.lakes}"/><path class="ln nat" d="${GEO.border}"/><path id="edge" d=""/>`+
  ['HI','PR'].map(i=>{const b=GEO.cfg[i];return`<rect class="box" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="6" pointer-events="none"/><text class="cap" x="${b[0]+8}" y="${b[1]+b[3]-8}">${R[i].n}</text>`}).join('')+
- `<g id="labels">${abbr.map(i=>{const n=NUDGE[i]||[0,0];return`<text data-l="${i}"${TIGHT[i]?` style="font-size:${TIGHT[i]}px"`:''} x="${R[i].c[0]+n[0]}" y="${R[i].c[1]+n[1]+3.5}">${i}</text>`}).join('')}</g>`+
+ `<g id="labels">${abbr.map(i=>`<text data-l="${i}"${TIGHT[i]?` style="font-size:${TIGHT[i]}px"`:''} x="${R[i].c[0]}" y="${R[i].c[1]}" dy=".35em">${i}</text>`).join('')}</g>`+
  `<g id="chips">${Object.entries(CHIPS).map(([i,[x,y]])=>`<g class="chip" data-i="${i}"><path d="M${R[i].c[0]} ${R[i].c[1]}L${x-(i==='PE'?0:8)} ${y+(i==='PE'?0:9)}"/><rect x="${x}" y="${y}" width="32" height="18" rx="4"/><text x="${x+16}" y="${y+13}">${i}</text></g>`).join('')}</g>`;
 $('palette').innerHTML=LV.map(([n,c],l)=>`<li data-v="${l}"><i style="background:${c}"></i><span>${n}</span><b></b></li>`).join('');
 const group=(t,ids)=>`<div><h2>${t}</h2><div class="places">${ids.map(i=>`<label><i data-s="${i}"></i><span>${R[i].n}</span><select id="sel-${i}" data-p="${i}">${LV.map(([n],l)=>`<option value="${l}">${n}</option>`).join('')}</select></label>`).join('')}</div></div>`;
@@ -317,7 +316,7 @@ async function picture(){
  g.fillStyle='#b9d3c4';g.fill(lk,'evenodd');ln(lk,INK,.75);ln(nat,INK,2.2);
  const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)};
  g.lineWidth=1;g.strokeStyle='#2d5363';g.textAlign='left';for(const i of ['HI','PR']){const b=GEO.cfg[i];rr(...b,6);g.stroke();g.fillStyle=INK;g.font=`600 12px ${F}`;g.fillText(R[i].n,b[0]+8,b[1]+b[3]-8)}
- g.textAlign='center';g.font=`600 10px ${F}`;for(const i of abbr){const d=NUDGE[i]||[0,0];g.font=`600 ${TIGHT[i]||10}px ${F}`;g.fillStyle=ink(v(i));g.fillText(i,R[i].c[0]+d[0],R[i].c[1]+d[1]+3.5)}
+ g.textAlign='center';g.font=`600 10px ${F}`;for(const i of abbr){g.font=`600 ${TIGHT[i]||10}px ${F}`;g.fillStyle=ink(v(i));g.fillText(i,R[i].c[0],R[i].c[1]+.35*(TIGHT[i]||10))}
  g.font=`600 11px ${F}`;for(const [i,[x,y]] of Object.entries(CHIPS)){const pe=i==='PE';g.strokeStyle='#2d5363';g.lineWidth=.8;g.beginPath();g.moveTo(...R[i].c);g.lineTo(x-(pe?0:8),y+(pe?0:9));g.stroke();rr(x,y,32,18,4);g.fillStyle=LV[v(i)][1];g.fill();g.strokeStyle='#4d6b78';g.lineWidth=1;g.stroke();g.fillStyle=ink(v(i));g.fillText(i,x+16,y+13)}
  g.restore();g.textAlign='left';g.font=`600 27px ${F}`;const L=LV.slice(1),tw=L.reduce((s,a)=>s+g.measureText(a[0]).width+50,0),gap=(W-100-tw)/(L.length-1);let x=50;const y=top+mh+62;
  for(const [t,col] of L){g.fillStyle=col;g.beginPath();g.roundRect(x,y,36,36,7);g.fill();g.lineWidth=2;g.strokeStyle='#4d6b78';g.stroke();g.fillStyle=INK;g.fillText(t,x+48,y+28);x+=g.measureText(t).width+50+gap}

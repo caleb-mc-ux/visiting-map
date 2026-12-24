@@ -1,4 +1,4 @@
-# Visiting map
+# Canada and US Visits
 
 A fillable map of Canada and the United States. Each click moves a place up one level: passed through, at least a night, a week, a month, a year, a decade, then back to blank.
 

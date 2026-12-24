@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>North America visiting map</title>
+<title>Canada and US Visits</title>
 <meta name="claude:search" content="A fillable travel map of Canada and the United States: every province, territory and state, with Hawaii and Puerto Rico as insets. Click a place to raise it one level at a time, from passed through to at least a decade, each with its own colour. A top ten list fills itself from the longest stays and can be dragged into order. Copy a link to a finished map or save it as a picture. A visited states map, scratch map or been-there map.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
@@ -33,7 +33,7 @@ h1{font-size:clamp(30px,4vw,46px);line-height:1.05;font-weight:800;overflow-wrap
 #banner p{flex:1 1 260px}
 </style>
 <header>
-  <h1 id="title">Where I’ve been</h1>
+  <h1 id="title">Canada and US Visits</h1>
   <div id="stats"></div>
 </header>
 <div id="banner" hidden>
@@ -43,17 +43,16 @@ h1{font-size:clamp(30px,4vw,46px);line-height:1.05;font-weight:800;overflow-wrap
 </div>
 
 <style>
-main{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-areas:'pick' 'map' 'top' 'share'}#pick{grid-area:pick}#frame{grid-area:map}#top{grid-area:top}#share{grid-area:share}
-#palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(164px,1fr));gap:6px}
-#palette{list-style:none;margin:0;padding:0}#palette li{display:flex;align-items:center;gap:10px;min-height:40px;padding:5px 12px;border-radius:8px;background:var(--card);line-height:1.15;font-size:15px;font-weight:600}
-#palette i{flex:none;width:24px;height:24px;border-radius:5px;border:1.5px solid #4d6b78}
-#palette span{flex:1}#palette b{font-weight:800;font-variant-numeric:tabular-nums}
-.hint{font-size:15px;color:var(--soft);margin:8px 0 0}
-#side{display:contents}
-#frame{align-self:start;position:relative;background:var(--sea);border-radius:12px}
+main{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#palette{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#palette{list-style:none;margin:0;padding:0}#palette li{display:flex;align-items:center;gap:7px;min-height:32px;padding:3px 10px;border-radius:7px;background:var(--card);line-height:1.15;font-size:14px;font-weight:600}
+#palette i{flex:none;width:18px;height:18px;border-radius:4px;border:1.5px solid #4d6b78}
+#palette b{margin-left:3px;font-weight:800;font-variant-numeric:tabular-nums}
+.hint{font-size:15px;color:var(--soft);margin:8px 0 0;text-align:center}
+#frame{width:100%;max-width:max(960px,125vh);margin:auto;position:relative;background:var(--sea);border-radius:12px}
 #pan{overflow:auto;border-radius:12px}
 #map{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
-#zoom{position:absolute;left:8px;top:42%;display:grid;gap:6px}#zoom button{width:44px;padding:0;font-size:22px;line-height:1}
+#zoom{position:absolute;left:8px;top:42%;display:grid;gap:6px}#zoom button{width:44px;padding:0;font-size:22px;line-height:1}#acts{position:absolute;right:8px;top:8px;display:flex;gap:6px}#acts button{min-height:40px;padding:4px 12px;font-size:15px}@media(max-width:560px){#acts{position:static;padding:8px 8px 0}#acts button{flex:1}}
 #map{--k:1}#map path{stroke-linejoin:round;stroke-linecap:round}#map .halo{stroke-linecap:butt}
 .r{stroke:#0c2a38;stroke-width:calc(.75px*var(--k));cursor:pointer;transition:fill .15s;outline:none}
 .view .r,.view .chip{cursor:default}
@@ -67,59 +66,53 @@ main{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);grid-template-are
 .chip{cursor:pointer}.chip rect{stroke:#4d6b78}.chip text{font:600 11px Overpass,Arial,sans-serif;text-anchor:middle}.chip path{pointer-events:none;stroke:var(--soft);stroke-width:.8;fill:none}
 .small #labels,.small #chips{display:none}
 #tip{position:fixed;z-index:5;pointer-events:none;background:#0c2a38;color:#fff;border-radius:6px;padding:5px 10px;font-size:15px;line-height:1.25;max-width:240px}
-#share{background:var(--card);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+#share{background:var(--card);border-radius:12px;padding:14px 16px;display:grid;gap:10px 18px}
+@media(min-width:760px){#share{grid-template-columns:minmax(0,1fr) auto;align-items:end}#share p,#share #url{grid-column:1/-1}#nameWrap[hidden]+.row{grid-column:1/-1}}
 #share label{font-weight:600}#share input{display:block;width:100%;min-height:44px;margin-top:4px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px;font-weight:400}
 #share p{font-size:14px;color:var(--soft);line-height:1.4}
 .row{display:flex;flex-wrap:wrap;gap:8px}.row button{flex:1 1 auto}
-#top{background:var(--card);border-radius:12px;padding:14px 9px;align-self:start}
-#top h2{margin-bottom:4px;padding-left:2px}#top>p{font-size:14px;line-height:1.35;color:var(--soft);padding-left:2px}
-#ten{list-style:none;margin:8px 0 0;padding:0;user-select:none;-webkit-user-select:none}
-#ten li{display:grid;grid-template-columns:19px 16px minmax(0,1fr) auto;gap:6px;align-items:center;min-height:44px;padding:3px 0 3px 2px;border-radius:8px;line-height:1.15;font-weight:600;font-size:15px;background:var(--card)}
-#ten small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+#top{background:var(--card);border-radius:12px;padding:10px 14px}
+#top header{margin:0;align-items:center;justify-content:flex-start;gap:6px 14px}#top header p{flex:1 1 200px;font-size:14px;line-height:1.35;color:var(--soft)}
+#ten{list-style:none;margin:4px 0 0;padding:0;user-select:none;-webkit-user-select:none;display:grid;gap:0 28px;grid-template-columns:minmax(0,1fr)}
+#ten:empty{display:none}
+#ten li{display:grid;grid-template-columns:22px 18px minmax(0,1fr) auto;gap:9px;align-items:center;min-height:36px;border-radius:8px;line-height:1.15;font-weight:600;font-size:16px;background:var(--card)}
 #ten b{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
-#ten i{width:16px;height:16px;border-radius:4px;border:1.5px solid #4d6b78}
+#ten i{width:18px;height:18px;border-radius:4px;border:1.5px solid #4d6b78}
+#ten .nm{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}#ten small{font-weight:400;font-size:14px;color:var(--soft)}
 #ten.edit li{cursor:grab}#ten.edit li.drag{cursor:grabbing;position:relative;z-index:2;box-shadow:0 4px 14px #0005}#ten.go li:not(.drag){transition:transform .15s}
-#ten span:last-child{display:flex}
-#ten button{min-height:40px;width:22px;padding:0;border:0;background:none;color:var(--soft);font-size:18px;line-height:1}#ten .grip{touch-action:none;cursor:grab}
-#more{width:100%;min-height:44px;margin-top:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:4px 8px;font-size:16px}
-#auto{width:100%;margin-top:8px}
-@media(max-width:679px){#ten button{width:40px}}
-@media(min-width:680px){
- main{grid-template-columns:minmax(0,226px) minmax(0,1fr);grid-template-areas:'pick pick' 'top map' 'share share'}
-}
-@media(min-width:1180px){
- main{grid-template-columns:minmax(0,238px) minmax(0,1fr) minmax(0,246px);grid-template-areas:'top map side';align-items:start}
- #side{display:grid;gap:16px;grid-area:side}#pick,#share{grid-area:auto}#palette{grid-template-columns:minmax(0,1fr)}
- #frame{max-width:max(560px,calc((100vh - 120px)*1.155));width:100%;margin:auto}
-}
+#ten .ed{display:flex}
+#ten button{min-height:36px;width:32px;padding:0;border:0;background:none;color:var(--soft);font-size:18px;line-height:1}#ten .grip{touch-action:none;cursor:grab}
+#more{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:4px 8px;font-size:16px}#auto{min-height:40px;padding:4px 12px;font-size:15px}
+@media(max-width:599px){#ten button{width:40px;min-height:44px}#more{flex:1 1 170px}}
+@media(min-width:600px){#ten{grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--n,5),auto)}}
 </style>
 <main id="main">
   <section id="top">
-    <h2 id="topTitle">My Top Ten Places</h2>
-    <p id="topHint"></p>
+    <header>
+      <h2 id="topTitle">My Top Ten Places</h2>
+      <p id="topHint"></p>
+      <select id="more" aria-label="Add a place to the top ten" hidden></select>
+      <button id="auto" hidden>Back to automatic</button>
+    </header>
     <ol id="ten"></ol>
-    <select id="more" aria-label="Add a place to the top ten" hidden></select>
-    <button id="auto" hidden>Back to automatic</button>
     <p id="topSay" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></p>
   </section>
   <div id="frame">
+    <div id="acts"><button id="undo" disabled>Undo</button><button id="clear">Clear all</button></div>
     <div id="pan"><svg id="map" role="group" aria-label="Map of Canada and the United States"></svg></div>
     <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out" disabled>−</button></div>
   </div>
-  <div id="side">
-    <section id="pick">
-      <ul id="palette" aria-label="What the colours mean"></ul>
-      <p class="hint">Click or tap a place to move it up one level. After a decade it goes back to blank.</p>
-      <div class="row" style="margin-top:10px"><button id="undo" disabled>Undo</button><button id="clear">Clear all</button></div>
-    </section>
-    <section id="share">
-      <label id="nameWrap">Name on the map <input id="who" maxlength="24" autocomplete="off" placeholder="Optional"></label>
-      <div class="row"><button id="link" class="go">Copy link to this map</button><button id="pic">Make a picture</button></div>
-      <input id="url" readonly hidden aria-label="Link to this map">
-      <p id="shareNote" role="status">The link shows this map as it is now. Changes you make later need a new link.</p>
-      <p id="saved"></p>
-    </section>
-  </div>
+  <section id="pick">
+    <ul id="palette" aria-label="What the colours mean"></ul>
+    <p class="hint">Click or tap a place to move it up one level. After a decade it goes back to blank.</p>
+  </section>
+  <section id="share">
+    <label id="nameWrap">Name on the map <input id="who" maxlength="24" autocomplete="off" placeholder="Optional"></label>
+    <div class="row"><button id="link" class="go">Copy link to this map</button><button id="pic">Make a picture</button></div>
+    <input id="url" readonly hidden aria-label="Link to this map">
+    <p id="shareNote" role="status">The link shows this map as it is now. Changes you make later need a new link.</p>
+    <p id="saved"></p>
+  </section>
 </main>
 
 <style>
@@ -170,7 +163,7 @@ const big=(s)=>{let n=0n;for(const c of s){const v=parseInt(c,36);if(!(v>=0))thr
 const enc=(m,w,t)=>{let n=0n;for(const i of ORDER)n=n*7n+BigInt(m[i]||0);let h='map-'+n.toString(36);if(w){let b=1n;for(const x of new TextEncoder().encode(w))b=b*256n+BigInt(x);h+='-'+b.toString(36)}if(t&&t.length){let b=0n;for(const i of t)b=b*66n+BigInt(ORDER.indexOf(i)+1);h+=(w?'':'-0')+'-'+b.toString(36)}return h};
 const dec=h=>{const p=/^#map-([0-9a-z]{1,40})(?:-([0-9a-z]{1,170}))?(?:-([0-9a-z]{1,14}))?$/.exec(h);if(!p)return null;try{let n=big(p[1]);const m={};for(const i of [...ORDER].reverse()){const v=Number(n%7n);if(v)m[i]=v;n/=7n}if(n)return null;let w='';if(p[2]){let b=big(p[2]);const a=[];while(b>1n){a.unshift(Number(b%256n));b/=256n}w=new TextDecoder().decode(new Uint8Array(a)).slice(0,24)}let t=null;if(p[3]){let b=big(p[3]);t=[];while(b){const i=ORDER[Number(b%66n)-1];if(i&&m[i]&&!t.includes(i))t.unshift(i);b/=66n}t=t.slice(0,10)}return{m,w,t}}catch(e){return null}};
 const cur=()=>view?view.m:map,who=()=>view?view.w:name;
-const title=()=>who()?`Where ${who()} has been`:view?'A shared map':'Where I’ve been';
+const title=()=>(who()?who()+'’s ':'')+'Canada and US Visits';
 
 /* ---- top ten ---- */
 const tuned=()=>Object.keys(pins).length>0||out.length>0;
@@ -205,7 +198,7 @@ function draw(){
  $('title').textContent=title();
  $('stats').innerHTML=[[n(STATES),50,'US states'],[n(PROV),10,'provinces'],[n([...TERR,...EXTRA]),5,'territories']].map(a=>`<span><b>${a[0]} of ${a[1]}</b>${a[2]}</span>`).join('');
  $('undo').disabled=!past.length;$('main').classList.toggle('view',!!view);
- $('banner').hidden=!view;each('#pick .hint,#pick .row,#nameWrap',e=>e.hidden=!!view);
+ $('banner').hidden=!view;each('#pick .hint,#acts,#nameWrap',e=>e.hidden=!!view);
  if(view)$('bannerText').textContent=`You’re looking at ${view.w?view.w+'’s':'a shared'} map. It can’t be edited here.`;
  if(!$('url').hidden)$('url').hidden=true;
  drawTop();
@@ -214,8 +207,8 @@ let held=null;
 function drawTop(){
  if(held)return;const m=cur(),l=top10(),e=!view;$('topTitle').textContent=topName();
  $('topHint').textContent=!l.length?(e?'Fill in the map and your longest stays appear here.':'No places filled in.'):e?(tuned()?'Your order. Places you haven’t moved still follow the map.':'Longest stays first. Drag to reorder.'):'';$('topHint').hidden=!$('topHint').textContent;
- $('ten').classList.toggle('edit',e);
- $('ten').innerHTML=l.map((i,k)=>`<li data-t="${i}"><b>${k+1}</b><i style="background:${LV[m[i]][1]}"></i><span>${R[i].n}<small>${LV[m[i]][0]}</small></span>${e?`<span><button class="x" aria-label="Remove ${R[i].n} from the top ten">×</button><button class="grip" aria-label="${R[i].n}, number ${k+1}. Drag, or press the up and down arrow keys, to move.">⠿</button></span>`:''}</li>`).join('');
+ $('ten').classList.toggle('edit',e);$('ten').style.setProperty('--n',Math.max(1,Math.min(5,l.length)));
+ $('ten').innerHTML=l.map((i,k)=>`<li data-t="${i}"><b>${k+1}</b><i style="background:${LV[m[i]][1]}"></i><span class="nm">${R[i].n}<small>${LV[m[i]][0]}</small></span>${e?`<span class="ed"><button class="x" aria-label="Remove ${R[i].n} from the top ten">×</button><button class="grip" aria-label="${R[i].n}, number ${k+1}. Drag, or press the arrow keys, to move.">⠿</button></span>`:''}</li>`).join('');
  const rest=ORDER.filter(i=>m[i]&&!l.includes(i)).sort((a,b)=>R[a].n.localeCompare(R[b].n));
  $('more').hidden=!e||!rest.length;$('more').innerHTML='<option value="">Add another place</option>'+rest.map(i=>`<option value="${i}">${R[i].n}</option>`).join('');
  $('auto').hidden=!e||!tuned();
@@ -274,14 +267,15 @@ function move(i,to){const l=top10(),from=l.indexOf(i);to=Math.max(0,Math.min(l.l
  retop(()=>{l.splice(from,1);l.splice(to,0,i);pins[i]=to;for(const j of Object.keys(pins))if(l.includes(j))pins[j]=l.indexOf(j)});$('topSay').textContent=`${R[i].n} is now number ${to+1}`}
 const ten=$('ten');
 ten.addEventListener('pointerdown',e=>{const li=e.target.closest('li');if(view||!li||e.button||e.target.closest('.x')||(e.pointerType!=='mouse'&&!e.target.closest('.grip')))return;
- const rows=[...ten.children];held={li,rows,y:e.clientY,from:rows.indexOf(li),to:rows.indexOf(li),h:rows.map(x=>x.offsetHeight),top:rows.map(x=>x.offsetTop),mid:rows.map(x=>{const b=x.getBoundingClientRect();return b.top+b.height/2}),on:false,id:e.pointerId}});
-addEventListener('pointermove',e=>{const d=held;if(!d||e.pointerId!==d.id)return;const dy=e.clientY-d.y;if(!d.on){if(Math.abs(dy)<4)return;d.on=true;d.li.classList.add('drag');ten.classList.add('go')}
- e.preventDefault();d.li.style.transform=`translateY(${dy}px)`;const c=d.mid[d.from]+dy;d.to=d.rows.filter((x,k)=>k!==d.from&&(k<d.from?d.mid[k]<c:d.mid[k]<c)).length;
- const o=d.rows.map((x,k)=>k).filter(k=>k!==d.from);o.splice(d.to,0,d.from);let y=d.top[0];
- for(const k of o){if(k!==d.from)d.rows[k].style.transform=`translateY(${y-d.top[k]}px)`;y+=d.h[k]}},{passive:false});
+ const rows=[...ten.children];held={li,rows,x:e.clientX,y:e.clientY,from:rows.indexOf(li),to:rows.indexOf(li),slot:rows.map(x=>[x.offsetLeft,x.offsetTop]),on:false,id:e.pointerId}});
+addEventListener('pointermove',e=>{const d=held;if(!d||e.pointerId!==d.id)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.on){if(Math.hypot(dx,dy)<4)return;d.on=true;d.li.classList.add('drag');ten.classList.add('go')}
+ e.preventDefault();d.li.style.transform=`translate(${dx}px,${dy}px)`;
+ const [x0,y0]=d.slot[d.from],far=([a,b])=>((a-x0-dx)/4)**2+(b-y0-dy)**2;d.to=d.slot.reduce((m,v,k)=>far(v)<far(d.slot[m])?k:m,0);
+ const o=d.rows.map((x,k)=>k).filter(k=>k!==d.from);o.splice(d.to,0,d.from);
+ o.forEach((k,n)=>{if(k!==d.from)d.rows[k].style.transform=`translate(${d.slot[n][0]-d.slot[k][0]}px,${d.slot[n][1]-d.slot[k][1]}px)`})},{passive:false});
 const drop=ok=>{const d=held;if(!d)return;held=null;ten.classList.remove('go');if(ok&&d.on&&d.to!==d.from)move(d.li.dataset.t,d.to);else drawTop()};
 addEventListener('pointerup',e=>{if(held&&e.pointerId===held.id)held.on?drop(true):held=null});addEventListener('pointercancel',()=>drop(false));
-ten.addEventListener('keydown',e=>{const g=e.target.closest('.grip'),d={ArrowUp:-1,ArrowDown:1}[e.key];if(!g||!d)return;e.preventDefault();const i=g.closest('li').dataset.t;move(i,top10().indexOf(i)+d);ten.querySelector(`[data-t=${i}] .grip`).focus()});
+ten.addEventListener('keydown',e=>{const g=e.target.closest('.grip'),d={ArrowUp:-1,ArrowDown:1,ArrowLeft:-5,ArrowRight:5}[e.key];if(!g||!d)return;e.preventDefault();const i=g.closest('li').dataset.t;move(i,top10().indexOf(i)+d);ten.querySelector(`[data-t=${i}] .grip`).focus()});
 ten.addEventListener('click',e=>{if(!e.target.closest('.x')||view)return;const i=e.target.closest('li').dataset.t;retop(()=>{delete pins[i];out=[...out,i]});$('topSay').textContent=`${R[i].n} removed from the top ten`});
 ten.addEventListener('pointerover',e=>{const li=e.target.closest('li');if(li&&!held)edge(li.dataset.t)});ten.addEventListener('pointerleave',()=>edge());
 $('more').onchange=e=>{const i=e.target.value;if(i)retop(()=>{out=out.filter(x=>x!==i);const n=Math.min(9,top10().filter(x=>x!==i).length);delete pins[i];pins[i]=n})};
@@ -310,11 +304,12 @@ $('link').onclick=async()=>{const u=PAGE+'#'+enc(cur(),who(),view?view.t:tuned()
  try{await navigator.clipboard.writeText(u);note('Link copied. '+OPENS)}catch(e){$('url').focus();$('url').select();note('Copy the link above. '+OPENS)}};
 async function picture(){
  try{await Promise.all(['800 60px Overpass','600 20px Overpass','400 20px Overpass'].map(f=>document.fonts.load(f)))}catch(e){}
- const best=top10(),X=best.length?540:0,k=2,W=GEO.W*k+X,top=150,mh=GEO.H*k,c=document.createElement('canvas');c.width=W;c.height=top+mh+150;const g=c.getContext('2d'),F='Overpass,Arial,sans-serif',m=cur(),v=i=>m[i]||0,INK='#0c2a38';
+ const best=top10(),rows=Math.min(5,best.length),X=0,k=2,W=GEO.W*k,top=150+(rows?110+rows*58:0),mh=GEO.H*k,c=document.createElement('canvas');c.width=W;c.height=top+mh+150;const g=c.getContext('2d'),F='Overpass,Arial,sans-serif',m=cur(),v=i=>m[i]||0,INK='#0c2a38';
  g.fillStyle='#b9d3c4';g.fillRect(0,0,W,c.height);g.fillStyle=INK;g.textBaseline='alphabetic';
  let fs=76;do g.font=`800 ${fs}px ${F}`;while(g.measureText(title()).width>W-820&&--fs>36);g.fillText(title(),50,104);
  const n=a=>a.filter(v).length;g.font=`600 30px ${F}`;g.textAlign='right';g.fillText(`${n(STATES)} of 50 states`,W-50,68);g.fillText(`${n(PROV)} of 10 provinces, ${n([...TERR,...EXTRA])} of 5 territories`,W-50,110);
- if(X){g.textAlign='left';g.font=`800 36px ${F}`;g.fillText(who()?'Top Ten Places':topName(),50,top+190);best.forEach((i,j)=>{const y=top+260+j*92;g.fillStyle=INK;g.textAlign='right';g.font=`800 32px ${F}`;g.fillText(j+1,88,y+4);g.textAlign='left';g.fillStyle=LV[v(i)][1];g.beginPath();g.roundRect(106,y-26,40,40,7);g.fill();g.lineWidth=2;g.strokeStyle='#4d6b78';g.stroke();g.fillStyle=INK;g.font=`600 30px ${F}`;g.fillText(R[i].n,162,y-3);g.font=`400 24px ${F}`;g.fillText(LV[v(i)][0],162,y+27)})}
+ if(rows){g.fillStyle='#fffcf3';g.beginPath();g.roundRect(50,140,W-100,86+rows*58,16);g.fill();g.fillStyle=INK;g.textAlign='left';g.font=`800 36px ${F}`;g.fillText(who()?'Top Ten Places':topName(),80,190);
+ best.forEach((i,j)=>{const x=j<5?0:(W-100)/2,y=240+(j%5)*58;g.fillStyle=INK;g.textAlign='right';g.font=`800 32px ${F}`;g.fillText(j+1,x+122,y+11);g.textAlign='left';g.fillStyle=LV[v(i)][1];g.beginPath();g.roundRect(x+140,y-18,36,36,7);g.fill();g.lineWidth=2;g.strokeStyle='#4d6b78';g.stroke();g.fillStyle=INK;g.font=`600 32px ${F}`;g.fillText(R[i].n,x+194,y+11);const w=g.measureText(R[i].n).width;g.font=`400 27px ${F}`;g.fillText(LV[v(i)][0],x+194+w+20,y+10)})}
  g.save();g.translate(X,top);g.scale(k,k);g.lineJoin='round';
  g.lineCap='round';const ln=(d,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.stroke(d)};
  for(const i of ORDER){const p=new Path2D(R[i].d);g.fillStyle=LV[v(i)][1];g.fill(p,'evenodd');ln(p,INK,.75)}
@@ -330,7 +325,7 @@ async function picture(){
 let blob=null,dl=HOSTED?{save({filename,data}){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}}:null;
 $('pic').onclick=async()=>{$('pic').disabled=true;try{const c=await picture();$('img').src=c.toDataURL('image/png');blob=await new Promise(r=>c.toBlob(r,'image/png'));$('save').hidden=!dl;$('shot').showModal()}catch(e){note('The picture could not be made in this browser.')}$('pic').disabled=false};
 $('shut').onclick=()=>$('shot').close();
-$('save').onclick=async()=>{try{await dl.save({filename:(who()?who().replace(/[^\p{L}\p{N} _-]/gu,'')+' ':'')+'visiting map.png',data:blob})}catch(e){$('shotNote').textContent='The download didn’t go through. Right-click the picture, or press and hold it, to save it.'}};
+$('save').onclick=async()=>{try{await dl.save({filename:(who()?who().replace(/[^\p{L}\p{N} _-]/gu,'')+' ':'')+'Canada and US Visits.png',data:blob})}catch(e){$('shotNote').textContent='The download didn’t go through. Right-click the picture, or press and hold it, to save it.'}};
 
 /* ---- shared view ---- */
 const route=()=>{view=dec(location.hash);draw()};

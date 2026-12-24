@@ -1,2 +1,9 @@
-# visiting-map
-A fillable, shareable map of places visited in Canada and the United States
+# Visiting map
+
+A fillable map of Canada and the United States. Each click moves a place up one level: passed through, at least a night, a week, a month, a year, a decade, then back to blank.
+
+It is a static page with no build step. Keep `index.html` and the `geo-*.js` files in the same folder. To host it on GitHub, turn on Pages for the `main` branch under Settings → Pages.
+
+Each visitor's map is saved in their own browser. "Copy link to this map" puts the whole map in the link, so nothing is stored on a server.
+
+Boundaries: [Natural Earth](https://www.naturalearthdata.com/) (public domain).
